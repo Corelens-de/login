@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Sicherheitsregeln für den Browser (Content-Security-Policy). Erlaubt sind nur:
+    eigene Dateien, genau eine feste Datei von supabase-js auf jsDelivr und Verbindungen
+    zum eigenen Supabase-Projekt. Den Platzhalter PROJEKT-REF (mit spitzen Klammern)
+    hier bei connect-src und in config.js durch die Projekt-Kennung ersetzen.
+    frame-ancestors wirkt als meta-Tag nicht; den Schutz vor Einbetten übernimmt app.js.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js; style-src 'self'; connect-src https://zuujyqcuxnllrsiwppjr.supabase.co; img-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Firmengehirn Login</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <!-- supabase-js, feste Version 2.117.3, mit Prüfsumme (SRI). Ändert jemand die Datei
+       auf dem Server, lädt der Browser sie nicht. Neue Version: README.md, Abschnitt Pflege. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha256-1qXEQUpdTOZG2cHeIjqnBn0/9mTBU5T/63/P/HYzVKM=" crossorigin="anonymous"></script>
+  <script defer src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="seite">
+    <header class="kopf">
+      <p class="marke">Corelens</p>
+      <h1>Firmengehirn</h1>
+    </header>
+
+    <noscript>
+      <p class="box">Diese Seite braucht JavaScript.</p>
+    </noscript>
+
+    <!-- Alle Ansichten sind zuerst versteckt. app.js zeigt immer genau eine. -->
+
+    <section id="ansicht-laden" hidden>
+      <p class="leise" role="status">Einen Moment bitte.</p>
+    </section>
+
+    <section id="ansicht-ohne-anfrage" hidden>
+      <p>Diese Seite öffnet Claude beim Verbinden automatisch. Du musst hier nichts tun.</p>
+    </section>
+
+    <section id="ansicht-nicht-eingerichtet" hidden>
+      <p class="box">Diese Seite ist noch nicht fertig eingerichtet.</p>
+    </section>
+
+    <section id="ansicht-gesperrt" hidden>
+      <p class="box stark">In der Konfiguration steht ein geheimer Schlüssel. Die Seite ist deshalb gesperrt. Bitte sofort den Gründern Bescheid geben.</p>
+    </section>
+
+    <section id="ansicht-mail" hidden>
+      <h2>Anmelden</h2>
+      <p>Claude möchte sich mit deinem Firmengehirn verbinden. Melde dich zuerst an. Du bekommst einen 6-stelligen Code von noreply@corelens.de.</p>
+      <form id="form-mail" novalidate>
+        <label for="mail">Deine Corelens-Mailadresse</label>
+        <input id="mail" name="mail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required>
+        <button id="knopf-mail" type="submit" class="haupt">Code anfordern</button>
+      </form>
+      <p class="leise">Die Anfrage von Claude gilt etwa 10 Minuten. Dauert es länger, in Claude einfach neu verbinden.</p>
+    </section>
+
+    <section id="ansicht-code" hidden>
+      <h2>Code eingeben</h2>
+      <p>Wenn diese Adresse freigeschaltet ist, kommt gleich ein 6-stelliger Code von noreply@corelens.de. Schau notfalls auch im Spam-Ordner nach.</p>
+      <p class="leise">Adresse: <span id="code-mail"></span></p>
+      <form id="form-code" novalidate>
+        <label for="code">Code aus der Mail</label>
+        <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" required>
+        <button id="knopf-code" type="submit" class="haupt">Anmelden</button>
+      </form>
+      <p class="zeile">
+        <button id="neu-anfordern" type="button" class="link">Neuen Code anfordern</button>
+        <button id="andere-adresse" type="button" class="link">Andere Adresse</button>
+      </p>
+    </section>
+
+    <section id="ansicht-zustimmung" hidden>
+      <h2>Zugriff erlauben?</h2>
+      <p id="warnung-lokal" class="box warnung" hidden>Achtung: Die Antwort geht an ein Programm auf deinem eigenen Rechner (localhost). Nur bestätigen, wenn du gerade selbst in Claude Code auf deinem Rechner verbindest.</p>
+      <p id="warnung-unbekannt" class="box stark" hidden>Achtung: Dieses Ziel ist nicht claude.ai und nicht dein eigener Rechner. Im Zweifel ablehnen und den Gründern Bescheid geben.</p>
+      <dl class="angaben">
+        <dt>Programm</dt>
+        <dd id="z-programm"></dd>
+        <dt>Zurück zu</dt>
+        <dd><span id="z-ziel" class="ziel"></span><span id="z-ziel-voll" class="leise klein"></span></dd>
+        <dt>Berechtigungen</dt>
+        <dd><ul id="z-rechte" class="rechte"></ul></dd>
+        <dt>Angemeldet als</dt>
+        <dd id="z-konto"></dd>
+      </dl>
+      <p>Wenn du erlaubst, nutzt dieses Programm das Firmengehirn mit deinen Rechten: suchen, lesen und, wo du Schreibrecht hast, neue Einträge anlegen. Trennen kannst du die Verbindung später in Claude.</p>
+      <div class="knoepfe">
+        <button id="erlauben" type="button" class="haupt">Erlauben</button>
+        <button id="ablehnen" type="button" class="neben">Ablehnen</button>
+      </div>
+    </section>
+
+    <section id="ansicht-weiter" hidden>
+      <p role="status">Erledigt. Du wirst jetzt zurück zu <strong id="weiter-ziel"></strong> geleitet.</p>
+    </section>
+
+    <section id="ansicht-fehler" hidden>
+      <p id="fehler-text" class="box stark" role="alert">Das hat nicht geklappt. Bitte in Claude neu verbinden.</p>
+    </section>
+
+    <p id="meldung" class="box" role="alert" hidden></p>
+
+    <footer class="fuss">
+      <button id="abmelden" type="button" class="link" hidden>Abmelden</button>
+      <p class="leise klein">Nur für das Corelens-Team.</p>
+    </footer>
+  </main>
+</body>
+</html>

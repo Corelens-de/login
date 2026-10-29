@@ -1,0 +1,255 @@
+/* Firmengehirn Login: schlicht, eine Spalte, gut lesbar auf dem Handy.
+   Nur Systemschriften, keine Bilder, nichts von fremden Servern. */
+
+:root {
+  color-scheme: light dark;
+  --hg: #ffffff;
+  --text: #1b1c1e;
+  --leise: #5d6066;
+  --linie: #d8dade;
+  --feld-hg: #ffffff;
+  --akzent: #1d4f91;
+  --akzent-text: #ffffff;
+  --fokus: #1d4f91;
+  --warn-hg: #fff4c7;
+  --warn-rand: #b88a00;
+  --warn-text: #3b2e00;
+  --stark-hg: #fde4e2;
+  --stark-rand: #b42318;
+  --stark-text: #5a100b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hg: #151618;
+    --text: #ececee;
+    --leise: #a4a7ad;
+    --linie: #3a3d42;
+    --feld-hg: #1e2023;
+    --akzent: #8ab4ff;
+    --akzent-text: #0c1a33;
+    --fokus: #8ab4ff;
+    --warn-hg: #3a2f05;
+    --warn-rand: #d9aa1e;
+    --warn-text: #ffeaa6;
+    --stark-hg: #3e1512;
+    --stark-rand: #f2685f;
+    --stark-text: #ffd6d2;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--hg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.seite {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 3rem;
+}
+
+.kopf {
+  margin-bottom: 2rem;
+}
+
+.marke {
+  margin: 0;
+  color: var(--leise);
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0.15rem 0 0;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+.leise {
+  color: var(--leise);
+}
+
+.klein {
+  font-size: 0.875rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+input {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--linie);
+  border-radius: 0.5rem;
+  background: var(--feld-hg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.0625rem; /* mindestens 16 px, sonst zoomt iOS beim Tippen */
+}
+
+#code {
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.haupt,
+.neben {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+.haupt {
+  border: 1px solid var(--akzent);
+  background: var(--akzent);
+  color: var(--akzent-text);
+}
+
+.neben {
+  border: 1px solid var(--linie);
+  background: transparent;
+  color: var(--text);
+}
+
+.link {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--akzent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 2px;
+}
+
+.zeile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1rem;
+}
+
+.knoepfe {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.box {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--linie);
+  border-radius: 0.5rem;
+}
+
+.warnung {
+  border-color: var(--warn-rand);
+  background: var(--warn-hg);
+  color: var(--warn-text);
+  font-weight: 600;
+}
+
+.stark {
+  border-color: var(--stark-rand);
+  background: var(--stark-hg);
+  color: var(--stark-text);
+  font-weight: 600;
+}
+
+.angaben {
+  margin: 0 0 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--linie);
+  border-radius: 0.5rem;
+}
+
+.angaben dt {
+  color: var(--leise);
+  font-size: 0.875rem;
+}
+
+.angaben dd {
+  margin: 0 0 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.angaben dd:last-child {
+  margin-bottom: 0;
+}
+
+.ziel {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.rechte {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.fuss {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--linie);
+}
+
+.fuss p {
+  margin: 0.5rem 0 0;
+}
