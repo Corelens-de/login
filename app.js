@@ -3,7 +3,7 @@
 //
 // Ablauf:
 //  1. Supabase schickt die Person hierher, mit ?authorization_id=... in der Adresse.
-//  2. Ist niemand angemeldet: Mailadresse, dann 6-stelliger Code aus der Mail.
+//  2. Ist niemand angemeldet: Mailadresse, dann der Code aus der Mail.
 //  3. Details der Anfrage zeigen: Programm, Ziel (groß), Berechtigungen, Konto.
 //  4. Erlauben oder Ablehnen.
 //  5. Weiterleiten, nur zur Adresse aus der Antwort von Supabase.
@@ -221,8 +221,9 @@
   async function beiCode(ereignis) {
     ereignis.preventDefault()
     const code = el('code').value.replace(/\s+/g, '')
-    if (!/^[0-9]{6}$/.test(code)) {
-      meldung('Bitte die 6 Ziffern aus der Mail eingeben.')
+    // Wie lang der Code ist, stellt Supabase ein (Email OTP Length, 6 bis 10 Ziffern).
+    if (!/^[0-9]{6,10}$/.test(code)) {
+      meldung('Bitte alle Ziffern aus der Mail eingeben.')
       return
     }
     sperren(['code', 'knopf-code', 'andere-adresse'], true)
