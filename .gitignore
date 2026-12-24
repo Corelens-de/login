@@ -1,0 +1,3 @@
+# Zugangsdaten nie ins Repo, dieses hier ist öffentlich
+.env
+.env.*
